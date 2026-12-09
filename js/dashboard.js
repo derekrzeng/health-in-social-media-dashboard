@@ -487,9 +487,9 @@ const postItem = post => {
   if (post.snippet) {
     item.append(createElement('p', 'mb-1', post.snippet));
   }
-  const stats = [scoreText(post.score), Number.isFinite(post.comments) && pluralize(post.comments, 'comment')].filter(Boolean);
-  if (stats.length > 0) {
-    item.append(createElement('div', 'small text-body-secondary', stats.join(', ')));
+  const score = scoreText(post.score);
+  if (score) {
+    item.append(createElement('div', 'small text-body-secondary', score));
   }
 
   // "View comments" only when this post has comments in the data

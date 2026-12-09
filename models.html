@@ -854,39 +854,6 @@
             </div>
           </div>
           <!-- /.card-->
-          <div class="card mb-4" id="topic-map">
-            <div class="card-body">
-              <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
-                <div>
-                  <h4 class="card-title mb-0">Topic Map</h4>
-                  <div class="small text-body-secondary" id="topic-map-subtitle"></div>
-                </div>
-                <div class="d-none" id="topic-map-controls">
-                  <div class="d-flex flex-wrap align-items-center gap-2" role="toolbar" aria-label="Topic map controls">
-                    <label class="text-body-secondary" for="topic-map-color">Color by</label>
-                    <select class="form-select" id="topic-map-color" style="width: auto">
-                      <option value="topic">Topic</option>
-                      <option value="community">Community</option>
-                      <option value="kind">Post or comment</option>
-                      <option value="what">Post type</option>
-                      <option value="who">Poster type</option>
-                    </select>
-                    <label class="visually-hidden" for="topic-map-community">Community</label>
-                    <select class="form-select" id="topic-map-community" style="width: auto"></select>
-                  </div>
-                </div>
-              </div>
-              <div class="d-none" id="topic-map-content">
-                <div class="d-flex flex-wrap gap-3 mt-3" id="topic-map-legend"></div>
-                <div class="c-chart-wrapper mt-2" style="height: 560px">
-                  <canvas class="chart" id="topic-map-chart" role="img" aria-label="Posts and comments placed by topic"></canvas>
-                </div>
-                <div class="small text-body-secondary mt-2">Hover a point for details; click it to open it on Reddit.</div>
-              </div>
-              <p class="text-body-secondary mt-3 mb-0" id="topic-map-empty">Topic map will appear when topic coordinates are added.</p>
-            </div>
-          </div>
-          <!-- /.card-->
         </div>
       </div>
       <!-- Hidden for now: template footer (remove "d-none" to show again) -->

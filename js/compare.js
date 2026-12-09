@@ -326,7 +326,7 @@ const updateCompare = (from, to) => {
 // a line. Every group uses the same x axis and label width so the rows line up.
 // ---------------------------------------------------------------------------
 const TOPIC_ROW_HEIGHT = 34;
-const TOPIC_LABEL_WIDTH = 210;
+const TOPIC_LABEL_WIDTH = 210; // minimum; widened to fit the longest label
 const formatPoints = value => `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value * 100).toFixed(1)}`;
 
 const renderTopics = (data, subreddits) => {
@@ -372,6 +372,12 @@ const drawTopicGroups = ({legend, container, groups, series, details, axisTitle,
   // Same x axis for every group: 0 to just past the largest share, rounded up to a whole percent
   const allTopics = groups.flatMap(group => group.topics);
   const xMax = Math.ceil((Math.max(...allTopics.flatMap(topic => Object.values(topic.shares))) * 100) + 0.25);
+
+  // Same label width for every group: wide enough for the longest label in the tick font
+  const measure = document.createElement('canvas').getContext('2d');
+  measure.font = `${Chart.defaults.font.size}px ${Chart.defaults.font.family}`;
+  const labelWidth = Math.max(TOPIC_LABEL_WIDTH,
+    Math.ceil(Math.max(...allTopics.map(topic => measure.measureText(labelOf(topic)).width))) + 16);
 
   container.replaceChildren();
   for (const [index, group] of groups.entries()) {
@@ -444,7 +450,7 @@ const drawTopicGroups = ({legend, container, groups, series, details, axisTitle,
             grid: {display: false},
             ticks: {color: bodyColor(), autoSkip: false},
             afterFit: scale => {
-              scale.width = TOPIC_LABEL_WIDTH;
+              scale.width = labelWidth;
             }
           }
         }
